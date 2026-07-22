@@ -1,0 +1,197 @@
+/* ============================================
+   GLOBAL TRANSITIONS
+============================================ */
+
+.fade {
+    transition: all var(--transition-normal);
+}
+
+/* ============================================
+   FADE IN
+============================================ */
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn .8s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   FADE UP
+============================================ */
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp .8s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   FADE DOWN
+============================================ */
+
+.fade-down {
+    opacity: 0;
+    transform: translateY(-40px);
+    animation: fadeDown .8s ease forwards;
+}
+
+@keyframes fadeDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   FADE LEFT
+============================================ */
+
+.fade-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: fadeLeft .8s ease forwards;
+}
+
+@keyframes fadeLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   FADE RIGHT
+============================================ */
+
+.fade-right {
+    opacity: 0;
+    transform: translateX(50px);
+    animation: fadeRight .8s ease forwards;
+}
+
+@keyframes fadeRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   SCALE IN
+============================================ */
+
+.scale-in {
+    opacity: 0;
+    transform: scale(.9);
+    animation: scaleIn .7s ease forwards;
+}
+
+@keyframes scaleIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   STAGGER DELAYS
+============================================ */
+
+.delay-1 {
+    animation-delay: .15s;
+}
+
+.delay-2 {
+    animation-delay: .3s;
+}
+
+.delay-3 {
+    animation-delay: .45s;
+}
+
+.delay-4 {
+    animation-delay: .6s;
+}
+
+.delay-5 {
+    animation-delay: .75s;
+}
+
+/* ============================================
+   HOVER EFFECTS
+============================================ */
+
+.hover-lift {
+    transition: transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.hover-grow {
+    transition: transform var(--transition-normal);
+}
+
+.hover-grow:hover {
+    transform: scale(1.03);
+}
+
+.hover-primary {
+    transition: color var(--transition-fast);
+}
+
+.hover-primary:hover {
+    color: var(--color-primary);
+}
+
+/* ============================================
+   IMAGE ZOOM
+============================================ */
+
+.image-zoom {
+    overflow: hidden;
+}
+
+.image-zoom img {
+    transition: transform .6s ease;
+}
+
+.image-zoom:hover img {
+    transform: scale(1.08);
+}
+
+/* ============================================
+   BUTTON PRESS
+============================================ */
+
+.btn:active {
+    transform: scale(.97);
+}
+
+/* ============================================
+   SMOOTH SCROLL TARGETS
+============================================ */
+
+section {
+    scroll-margin-top: 100px;
+}

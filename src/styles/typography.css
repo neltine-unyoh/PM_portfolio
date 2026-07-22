@@ -1,0 +1,111 @@
+/* ===========================
+   HEADINGS
+=========================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-black);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+}
+
+h2 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+h3 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+h5 {
+    font-size: 1.2rem;
+}
+
+h6 {
+    font-size: 1rem;
+}
+
+/* ===========================
+   BODY TEXT
+=========================== */
+
+p {
+    color: var(--color-gray-700);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+small {
+    color: var(--color-gray-500);
+    font-size: 0.875rem;
+}
+
+/* ===========================
+   LINKS
+=========================== */
+
+a {
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+/* ===========================
+   TEXT UTILITIES
+=========================== */
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-black {
+    color: var(--color-black);
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+.text-bold {
+    font-weight: 700;
+}
+
+.text-medium {
+    font-weight: 500;
+}
+
+.text-light {
+    font-weight: 300;
+}
