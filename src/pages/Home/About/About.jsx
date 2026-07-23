@@ -1,68 +1,69 @@
-import { useState } from "react";
 import "./About.css";
-import { aboutSections } from "./aboutData";
+import HeroImage from "../../../assets/images/me1.png";
 
-function AboutSection() {
-  const [active, setActive] = useState("story");
-
-  const current = aboutSections.find(
-    (section) => section.id === active
-  );
-
+const About = () => {
   return (
-    <section className="about-section">
+    <section className="about">
 
-      <div className="container">
+      <div className="about-container">
 
-        <div className="section-header">
+        {/* LEFT */}
 
-          <p className="section-eyebrow">
-            Beyond the Resume
-          </p>
+        <div className="about-image">
 
-          <h2>
-            Learn how I think.
-          </h2>
-
-        
+          <img
+            src={HeroImage}
+            alt="Neltine Unyoh"
+          />
 
         </div>
 
-        <div className="about-layout">
+        {/* RIGHT */}
 
-          <aside className="sidebar">
+        <div className="about-content">
 
-            {aboutSections.map((section) => (
+          <span className="about-label">
+            ABOUT ME
+          </span>
 
-              <button
-                key={section.id}
-                onClick={() => setActive(section.id)}
-                className={
-                  active === section.id ? "active" : ""
-                }
-              >
+          <h2>
+            Curiosity is my favourite
+            product framework.
+          </h2>
 
-                {section.label}
+          <p>
+            My journey into Product Management started with software
+            engineering, but I quickly realised that writing code was
+            only one part of solving problems.
+          </p>
 
-              </button>
+          <p>
+            Today, I enjoy understanding users, questioning
+            assumptions, prioritising what matters, and collaborating
+            with designers and engineers to build products that create
+            meaningful impact.
+          </p>
 
-            ))}
+          <p>
+            I believe great products aren't built by having all the
+            answers. They're built by asking better questions,
+            validating ideas, and making thoughtful decisions backed
+            by evidence.
+          </p>
 
-          </aside>
+          <div className="about-skills">
 
-          <div className="content-card">
+            <span>Product Discovery</span>
 
-            <span className="content-subtitle">
-              {current.subtitle}
-            </span>
+            <span>Strategy</span>
 
-            <h3>{current.title}</h3>
+            <span>User Research</span>
 
-            <div className="content-scroll">
+            <span>Roadmapping</span>
 
-              <p>{current.content}</p>
+            <span>AI Products</span>
 
-            </div>
+            <span>Cross-functional Leadership</span>
 
           </div>
 
@@ -72,6 +73,6 @@ function AboutSection() {
 
     </section>
   );
-}
+};
 
-export default AboutSection;
+export default About;

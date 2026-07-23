@@ -1,79 +1,95 @@
-import { Link } from "react-router-dom";
 import "./Hero.css";
+import Navbar from "../../../components/Navbar/Navbar";
+import HeroImage from "../../../assets/images/me.png";
+import { ArrowRight } from "lucide-react";
 
-import HeroImage from "../../../assets/images/Nene.JPG";
+const Hero = () => {
+  return (
+    <section className="hero">
 
-function Hero() {
-    return (
-        <section className="hero">
+      <div className="hero-container">
 
-            <div className="container hero-container">
+        <Navbar />
 
-                <div className="hero-left">
+        <div className="hero-content">
 
-                    <p className="hero-intro">
-                        👋 Hi, I'm Neltine, a Product Manager with an engineering mindset.
-                    </p>
+          {/* LEFT */}
 
-                    <h1 className="hero-title">
-                       From Software Engineer to Technical Product Manager. 
-                    </h1>
+          <div className="hero-left">
 
-                    <p className="hero-description">
-                        My journey from software engineering to product management taught me that building software is only half the challenge; knowing what deserves to be built is what creates great products.
-                  </p>
+            <span className="hero-badge">
+              Technical Product Manager
+            </span>
 
-                    <div className="hero-buttons">
+            <h1>
+              Building products
+              <br />
+              <span>with evidence,</span>
+              <br />
+              not assumptions.
+            </h1>
 
-                        <Link
-                            to="/projects"
-                            className="btn btn-primary"
-                        >
-                            Explore My Work
-                        </Link>
+            <p>
+              I transform user insights into digital products through
+              product strategy, collaboration and thoughtful execution.
+            </p>
 
-                        <Link
-                            to="/contact"
-                            className="btn btn-secondary"
-                        >
-                            Let's Talk
-                        </Link>
+            <div className="hero-buttons">
 
-                    </div>
+              <button className="primary-btn">
+                View My Work
+              </button>
 
-                    <div className="hero-tags">
-
-                        <span>Product Strategy</span>
-
-                        <span>•</span>
-
-                        <span>Product Discovery</span>
-
-                        <span>•</span>
-
-                        <span>User Experience</span>
-
-                        <span>•</span>
-
-                        <span>Curiosity before code.</span>
-
-                    </div>
-
-                </div>
-
-                <div className="hero-right">
-
-                    <img
-                        src={HeroImage}
-                        alt="Neltine Unyoh"
-                    />
-
-                </div>
+              <button className="secondary-btn">
+                Let's Talk
+                <ArrowRight size={18}/>
+              </button>
 
             </div>
 
-        </section>
-    );
-}
+            <div className="hero-tags">
+
+              <span>Product Strategy</span>
+
+              <span>UX Thinking</span>
+
+              <span>AI Products</span>
+
+              <span>Product Frameworks</span>
+
+            </div>
+
+          </div>
+
+          {/* RIGHT */}
+
+          <div className="hero-right">
+
+            <div className="hero-image-wrapper">
+
+              <img
+                src={HeroImage}
+                alt="Neltine Unyoh"
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      
+
+      
+
+    </section>
+
+    
+
+    
+  );
+};
 
 export default Hero;

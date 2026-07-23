@@ -1,86 +1,52 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
+import { ArrowUpRight } from "lucide-react";
 
-const LINKS = [
-  { to: "/", label: "Home" },
-  { to: "/projects", label: "Projects" },
-  { to: "/insights", label: "Insights" },
-  { to: "/breakdowns", label: "Breakdowns" },
-  { to: "/contact", label: "Contact" },
-];
-
-function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  // Close the mobile menu on route change / resize back to desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 900) setIsOpen(false);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Prevent background scroll while the mobile menu is open
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
+const Navbar = () => {
   return (
-    <header className={`navbar ${isOpen ? "menu-open" : ""}`}>
-      <div className="container navbar-container">
-        <Link to="/" className="logo" onClick={() => setIsOpen(false)}>
-          𝓝𝓮𝓵𝓽𝓲𝓷𝓮<span>.</span>
-        </Link>
+    <header className="navbar">
 
-        <nav className="nav-links">
-          {LINKS.map(({ to, label }) => (
-            <NavLink key={to} to={to}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
+      <div className="navbar__logo">
+        <div className="logo-circle">
+          N
+        </div>
 
-        <Link to="/contact" className="contact-btn">
-          Let's Talk →
-        </Link>
-
-        <button
-          className="menu-toggle"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <h2>Neltine.</h2>
       </div>
 
-      {/* Mobile slide-down panel */}
-      <div className="mobile-panel">
-        <nav className="mobile-links">
-          {LINKS.map(({ to, label }) => (
-            <NavLink key={to} to={to} onClick={() => setIsOpen(false)}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
+      <nav className="navbar__links">
 
-        <Link
-          to="/contact"
-          className="contact-btn mobile-contact-btn"
-          onClick={() => setIsOpen(false)}
-        >
-          Let's Talk →
-        </Link>
-      </div>
+        <a href="/" className="active">
+          Home
+        </a>
+
+        <a href="#projects">
+          Projects
+        </a>
+
+        <a href="#insights">
+          Insights
+        </a>
+
+        <a href="#about">
+          About
+        </a>
+
+        <a href="#contact">
+          Contact
+        </a>
+
+      </nav>
+
+      <button className="navbar__button">
+
+        Let's Talk
+
+        <ArrowUpRight size={18} />
+
+      </button>
+
     </header>
   );
-}
+};
 
 export default Navbar;
