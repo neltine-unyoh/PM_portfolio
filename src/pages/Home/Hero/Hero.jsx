@@ -30,8 +30,7 @@ const Hero = () => {
             </h1>
 
             <p>
-              I transform user insights into digital products through
-              product strategy, collaboration and thoughtful execution.
+              From product teardowns to shipped software, I make product decisions based on evidence not assumptions.
             </p>
 
             <div className="hero-buttons">
